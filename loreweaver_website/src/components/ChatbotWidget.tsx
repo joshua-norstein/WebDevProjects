@@ -78,7 +78,6 @@ export function ChatbotWidget() {
     const trimmed = inputValue.trim();
     if (trimmed === "") return;
 
-    // Add user message
     setMessages((prev) => [
       ...prev,
       {
@@ -92,7 +91,6 @@ export function ChatbotWidget() {
     setInputValue("");
     setIsTyping(true);
 
-    // Simulate bot response
     setTimeout(() => {
       setMessages((prev) => [
         ...prev,
@@ -111,7 +109,17 @@ export function ChatbotWidget() {
     <>
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 md:right-8 w-[90vw] md:w-96 h-[500px] bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col z-50">
+        <div
+          className="
+            fixed bottom-24 right-4 md:right-8
+            w-[90vw] md:w-96 h-[500px]
+            min-w-[280px] max-w-[100vw]
+            min-h-[300px] max-h-[80vh]
+            bg-white rounded-lg shadow-2xl border border-gray-200
+            flex flex-col z-50
+            resize overflow-hidden
+          "
+        >
           {/* Header */}
           <div className="bg-blue-600 text-white p-4 rounded-t-lg flex items-center justify-between">
             <div className="flex items-center gap-2">
